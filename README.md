@@ -1,264 +1,170 @@
-House Price Data Analysis Using Pandas
+# House Price Data Analysis Using Pandas
 
-Project Overview
+## Project Overview
 
-This project performs an end-to-end exploratory data analysis (EDA) of a
-house price dataset using Python and Pandas in Google Colab.
+This project performs an end-to-end exploratory data analysis (EDA) of a house price dataset using Python and Pandas in Google Colab.
 
-The analysis covers loading the dataset, understanding its structure,
-preprocessing and cleaning the data, removing duplicate records,
-identifying irrelevant columns, filtering records, performing
-aggregations, exploring relationships between variables, and creating
-visualizations.
+The analysis covers loading the dataset, understanding its structure, preprocessing and cleaning the data, removing duplicate records, identifying irrelevant columns, filtering records, performing aggregations, exploring relationships between variables, and creating visualizations.
 
-Dataset
+## Dataset
 
-Dataset: enhanced_house_price_dataset.csv
+**Dataset:** `enhanced_house_price_dataset.csv`
 
 The dataset contains house-related information such as:
 
-Area
+* Area
+* Bedrooms
+* Bathrooms
+* Stories
+* Parking
+* Age
+* City
+* Furnishing
+* Main Road
+* Guest Room
+* Basement
+* Water Supply
+* Air Conditioning
+* Preferred Tenant
+* Locality Rating
+* Price
 
-Bedrooms
+## Technologies Used
 
-Bathrooms
+* Python
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* Google Colab
+* Google Drive
 
-Stories
+## Project Workflow
 
-Parking
+### 1. Import Required Libraries
 
-Age
+The required Python libraries are imported for data manipulation, numerical operations, and visualization.
 
-City
+### 2. Mount Google Drive
 
-Furnishing
+Google Drive is mounted in Google Colab so that the dataset can be accessed.
 
-Main Road
+### 3. Load the Dataset
 
-Guest Room
+The CSV file is loaded into a Pandas DataFrame using `pd.read_csv()`.
 
-Basement
-
-Water Supply
-
-Air Conditioning
-
-Preferred Tenant
-
-Locality Rating
-
-Price
-
-The notebook is designed to work with the dataset mounted through Google
-Drive in Google Colab.
-
-Technologies Used
-
-Python
-
-Pandas
-
-NumPy
-
-Matplotlib
-
-Seaborn
-
-Google Colab
-
-Google Drive
-
-Project Workflow
-
-1. Import Required Libraries
-
-The required Python libraries are imported for data manipulation,
-numerical operations, and visualization.
-
-2. Mount Google Drive
-
-Google Drive is mounted in Google Colab so that the dataset can be
-accessed.
-
-3. Load the Dataset
-
-The CSV file is loaded into a Pandas DataFrame using pd.read_csv().
-
-4. Initial Data Overview
+### 4. Initial Data Overview
 
 The dataset is explored using:
 
-head()
+* `head()`
+* `tail()`
+* `sample()`
+* `shape`
+* `columns`
+* `info()`
+* `describe()`
 
-tail()
-
-sample()
-
-shape
-
-columns
-
-info()
-
-describe()
-
-These operations help understand the size, structure, columns, data
-types, and statistical characteristics of the dataset.
-
-5. Data Preprocessing and Cleaning
+### 5. Data Preprocessing and Cleaning
 
 The dataset is checked for:
 
-Missing values
+* Missing values
+* Duplicate records
+* Unique values
+* Data types
+* Potentially invalid values
+* Irrelevant columns
 
-Duplicate records
+### 6. Duplicate Removal
 
-Unique values
+Duplicate records are identified using `duplicated()` and removed using `drop_duplicates()`.
 
-Data types
+### 7. Irrelevant Column Identification
 
-Potentially invalid values
+Columns that do not contribute to the analysis are identified and removed when appropriate.
 
-Potentially irrelevant columns
+### 8. Data Filtering
 
-Categorical values can also be standardized where appropriate.
+Pandas filtering is used to analyze houses based on conditions such as:
 
-6. Duplicate Removal
+* Number of bedrooms
+* House price
+* Area
+* City
+* Multiple conditions
 
-Duplicate records are identified using duplicated() and removed using
-drop_duplicates().
+### 9. Data Aggregation
 
-7. Irrelevant Column Identification
+`groupby()` and `agg()` are used to generate summaries such as:
 
-Columns that do not contribute to the analysis are identified and
-removed when appropriate.
+* Average price by city
+* Average area by city
+* Number of houses by city
+* Price by furnishing type
+* Price by number of bedrooms
+* Locality rating analysis
 
-8. Data Filtering
+### 10. Exploratory Data Analysis
 
-Pandas filtering is used to answer questions such as:
+EDA is performed to investigate relationships between important variables, including:
 
-Which houses have more than a certain number of bedrooms?
+* Area and price
+* Bedrooms and price
+* City and price
+* Locality rating and price
+* Furnishing type and price
 
-Which houses have prices above a selected value?
+### 11. Data Visualization
 
-Which houses belong to a particular city?
+The project includes:
 
-Which are the most expensive houses?
+* House price distribution
+* Area vs. house price scatter plot
+* Average house price by city
+* House price by number of bedrooms
+* Average price by locality rating
+* House price by furnishing type
+* Correlation heatmap
 
-Which are the largest houses?
+## Project Structure
 
-Which are the least expensive houses?
-
-9. Data Aggregation
-
-groupby() and agg() are used to generate summaries such as:
-
-Average price by city
-
-Average area by city
-
-Number of houses by city
-
-Detailed city-level statistics
-
-Price by furnishing type
-
-Price by number of bedrooms
-
-10. Exploratory Data Analysis
-
-EDA is performed to investigate relationships between important
-variables, including:
-
-Area and price
-
-Bedrooms and price
-
-City and price
-
-Locality rating and price
-
-Furnishing type and price
-
-11. Data Visualization
-
-The project includes visualizations such as:
-
-House price distribution
-
-Area vs. house price scatter plot
-
-Average house price by city
-
-House price by number of bedrooms
-
-Average price by locality rating
-
-House price by furnishing type
-
-Correlation heatmap
-
-These visualizations make patterns and relationships in the dataset
-easier to understand.
-
-Project Structure
-
+```text
 House Price Data Analysis/
 │
 ├── enhanced_house_price_dataset.csv
 ├── pandaproj_with_titles.ipynb
 └── README.md
+```
 
-How to Run
+## How to Run
 
-Open pandaproj_with_titles.ipynb in Google Colab.
+1. Open `pandaproj_with_titles.ipynb` in Google Colab.
+2. Upload or mount the dataset through Google Drive.
+3. Update the dataset path in the dataset-loading cell if required.
+4. Run the notebook cells sequentially.
+5. Review the outputs, aggregation tables, EDA results, and visualizations.
+6. Save the cleaned dataset from the final notebook section if required.
 
-Upload or mount the dataset through Google Drive.
-
-Update the dataset path in the dataset-loading cell if required.
-
-Run the notebook cells sequentially.
-
-Review the outputs, aggregation tables, EDA results, and
-visualizations.
-
-The cleaned dataset can be saved as a new CSV file from the final
-notebook section.
-
-Learning Objectives
+## Learning Objectives
 
 This project demonstrates practical use of Pandas for:
 
-Reading CSV datasets
+* Reading CSV datasets
+* Inspecting datasets
+* Understanding data types
+* Detecting missing values
+* Detecting and removing duplicates
+* Selecting and filtering data
+* Sorting data
+* Grouping data
+* Performing aggregations
+* Conducting exploratory data analysis
+* Creating data visualizations
+* Exporting cleaned data
 
-Inspecting datasets
+## Conclusion
 
-Understanding data types
+The project demonstrates a complete basic data-analysis workflow using Pandas. Starting from a house price dataset, the data is inspected and cleaned before being filtered, aggregated, analyzed, and visualized.
 
-Detecting missing values
-
-Detecting and removing duplicates
-
-Selecting and filtering data
-
-Sorting data
-
-Grouping data
-
-Performing aggregations
-
-Conducting exploratory data analysis
-
-Creating data visualizations
-
-Exporting cleaned data
-
-Conclusion
-
-The project demonstrates a complete basic data-analysis workflow using
-Pandas. Starting from a raw house price dataset, the data is inspected
-and cleaned before being filtered, aggregated, analyzed, and visualized.
-
-The resulting analysis helps identify patterns in house prices based on
-factors such as area, bedrooms, city, furnishing type, and locality
-rating.
+The analysis helps identify patterns in house prices based on factors such as **area, bedrooms, city, furnishing type, and locality rating**.
